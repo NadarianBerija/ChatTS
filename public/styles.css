@@ -1,0 +1,290 @@
+:root {
+  --code: #33FF57;
+  --shadow: #1a8a42;
+  --text: #1c1c1c;
+  --accent: #b82020;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: url("images/matrix.gif") no-repeat center center fixed;
+  background-size: cover;
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  padding: 24px;
+  background: black;
+  border: 4px solid var(--code);
+}
+
+h1 {
+  margin: 0;
+  font-family: "Press Start 2P", cursive;
+  color: var(--code);
+  font-size: 32px;
+}
+
+.lede {
+  color: var(--code);
+  margin: 10px 0 0;
+  max-width: 640px;
+  font-weight: 600;
+}
+
+.status-card {
+  min-width: 220px;
+  background: black;
+  border: 4px solid var(--code);
+  padding: 14px 16px;
+}
+
+.status-title {
+  margin: 0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--code);
+  font-family: "Press Start 2P";
+}
+
+.status-pill {
+  display: inline-block;
+  margin: 12px 0;
+  padding: 8px 14px;
+  color: #fff;
+  font-family: "Press Start 2P";
+}
+
+.status-pill--offline {
+  background: var(--accent);
+}
+
+.status-pill--online {
+  background: var(--code);
+}
+
+.status-hint {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.85;
+  color: var(--code);
+}
+
+/* Сетка основной части: доска сообщений + панель ввода */
+.chat {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 22px;
+}
+
+.chat__board {
+  background: black;
+  border: 2px solid var(--code);
+  overflow: hidden;
+}
+
+.chat__messages {
+  padding: 16px;
+  max-height: 70vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message {
+  padding: 14px;
+  background: #000000;
+  border: 2px solid;
+  position: relative;
+}
+
+.message__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.message__author {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-family: "Press Start 2P";
+}
+
+.message__author::before {
+  content: "-";
+  color: var(--user-color);
+}
+
+.message__time {
+  font-family: "Press Start 2P", cursive;
+  font-size: 10px;
+}
+
+.message__text {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #1c1c1c;
+}
+
+.chat__composer {
+  background: black;
+  border: 3px solid var(--code);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field__label {
+  color: var(--code);
+  font-family: "Press Start 2P", cursive;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.field__input {
+  background: black;
+  border: 3px solid var(--code);
+  padding: 12px 12px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.field__input:focus {
+  outline: none;
+}
+
+#author, #message {
+  color: var(--code);
+}
+
+
+.field__input::placeholder {
+  color: #33ff5890;
+}
+
+.field__input--textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.button {
+  position: relative;
+  border: 0;
+  background: var(--code);
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 14px 12px;
+  cursor: pointer;
+  font-family: "Press Start 2P", cursive;
+  box-shadow: 0 6px 0 var(--shadow), 0 14px 0 rgba(0, 0, 0, 0.15);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.button:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 var(--shadow);
+}
+
+.button__shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.feedback {
+  min-height: 22px;
+  margin: 0;
+  color: var(--code);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.feedback--error {
+  color: var(--accent);
+}
+
+.tip {
+  background: black;
+  border: 3px dashed var(--code);
+  padding: 12px;
+  color: var(--code);
+}
+
+.tip__title {
+  margin: 0 0 4px;
+  font-weight: 800;
+  color: var(--code);
+}
+
+.tip__body {
+  margin: 0;
+  font-size: 13px;
+}
+
+code {
+  color: #fff;
+  padding: 4px 6px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-family: "Press Start 2P", monospace;
+}
+
+.typing {
+  font-size: 14px;
+  color: var(--code);
+  min-height: 12px;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* Адаптив для телефонов */
+@media (max-width: 960px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+
+  .chat {
+    grid-template-columns: 1fr;
+  }
+
+  .chat__messages {
+    max-height: 56vh;
+  }
+}
+
